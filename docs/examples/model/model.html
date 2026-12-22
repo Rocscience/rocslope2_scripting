@@ -291,6 +291,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../import_from_dips/import_from_dips.html">Import From Dips Script Example</a></li>
 </ul>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../persistence_analysis/persistence_analysis.html">Persistence Analysis Script Example</a></li>
+</ul>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="../analysis_results/analysis_results.html">Analysis Results Script Example</a></li>
 </ul>
 <ul class="nav bd-sidenav">
@@ -357,11 +360,13 @@
                   
   <section id="model-script-example">
 <h1>Model Script Example<a class="headerlink" href="#model-script-example" title="Link to this heading">#</a></h1>
-<p>This example opens <code class="docutils literal notranslate"><span class="pre">blankProject.rocslope2</span></code>, renames a joint set, saves, saves-as, exports an image, computes, and closes RocSlope2.</p>
+<p>This example opens <code class="docutils literal notranslate"><span class="pre">blankProject.rocslope2</span></code>, renames a joint set, saves, saves-as, exports an image, computes, exports one block to a new file, and closes RocSlope2.</p>
 <p>Download the <a class="reference external" href="https://github.com/Rocscience/rocslope2_scripting/blob/main/examples/blankProject.rocslope2">blankProject.rocslope2</a> for this example.</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <span id="model-example"></span><div class="code-block-caption"><span class="caption-text">Code Snippet: Model Manipulation</span><a class="headerlink" href="#id1" title="Link to this code">#</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">rocslope2.RocSlope2Modeler</span> <span class="kn">import</span> <span class="n">RocSlope2Modeler</span>
+<span class="kn">from</span> <span class="nn">rocslope2.analysisResults.AnalysisResultsEnum</span> <span class="kn">import</span> <span class="n">AnalysisResultsType</span><span class="p">,</span> <span class="n">ResultColumn</span>
+<span class="kn">from</span> <span class="nn">rocslope2.PropertyEnums</span> <span class="kn">import</span> <span class="n">ExportBlockMode</span>
 <span class="kn">import</span> <span class="nn">os</span>
 <span class="kn">import</span> <span class="nn">inspect</span>
 
@@ -370,6 +375,7 @@
 <span class="n">example_model</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">current_dir</span><span class="p">,</span> <span class="s2">&quot;example_models&quot;</span><span class="p">,</span> <span class="s2">&quot;blankProject.rocslope2&quot;</span><span class="p">)</span>
 <span class="n">save_as_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">current_dir</span><span class="p">,</span> <span class="s2">&quot;example_models&quot;</span><span class="p">,</span> <span class="s2">&quot;blankProject_saveAs.rocslope2&quot;</span><span class="p">)</span>
 <span class="n">image_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">current_dir</span><span class="p">,</span> <span class="s2">&quot;example_models&quot;</span><span class="p">,</span> <span class="s2">&quot;blankProject_export.png&quot;</span><span class="p">)</span>
+<span class="n">block_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">current_dir</span><span class="p">,</span> <span class="s2">&quot;example_models&quot;</span><span class="p">,</span> <span class="s2">&quot;blankProject_block1.rocslope2&quot;</span><span class="p">)</span>
 
 <span class="n">RocSlope2Modeler</span><span class="o">.</span><span class="n">startApplication</span><span class="p">()</span>
 <span class="n">modeler</span> <span class="o">=</span> <span class="n">RocSlope2Modeler</span><span class="p">()</span>
@@ -389,6 +395,12 @@
 <span class="n">model</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Model saved, saved-as, image exported, and computed.&quot;</span><span class="p">)</span>
 
+<span class="c1"># Block IDs are the ID column of getAnalysisResults().</span>
+<span class="n">wedge_results</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">getAnalysisResults</span><span class="p">(</span><span class="n">AnalysisResultsType</span><span class="o">.</span><span class="n">WEDGE</span><span class="p">)</span><span class="o">.</span><span class="n">getWedgeResults</span><span class="p">()</span>
+<span class="n">block_id</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">wedge_results</span><span class="o">.</span><span class="n">getValue</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">ResultColumn</span><span class="o">.</span><span class="n">ID</span><span class="p">))</span>
+<span class="n">model</span><span class="o">.</span><span class="n">exportSelectedBlock</span><span class="p">(</span><span class="n">AnalysisResultsType</span><span class="o">.</span><span class="n">WEDGE</span><span class="p">,</span> <span class="n">block_id</span><span class="p">,</span> <span class="n">block_path</span><span class="p">,</span> <span class="n">ExportBlockMode</span><span class="o">.</span><span class="n">DETERMINISTIC</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Exported wedge block </span><span class="si">{</span><span class="n">block_id</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+
 <span class="n">model</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">saveProject</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">modeler</span><span class="o">.</span><span class="n">closeProgram</span><span class="p">()</span>
 </pre></div>
@@ -398,6 +410,8 @@
 <h2>Output<a class="headerlink" href="#output" title="Link to this heading">#</a></h2>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Joint set name: Joint Set A
 Model saved, saved-as, image exported, and computed.
+Exported wedge block 1.
+Exported the 3D geometry.
 </pre></div>
 </div>
 </section>

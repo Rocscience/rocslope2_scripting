@@ -13,6 +13,7 @@ RocSlope2 Package
    rocslope2.jointProperties
    rocslope2.jointSet
    rocslope2.loading
+   rocslope2.persistenceAnalysis
    rocslope2.pointLoad
    rocslope2.pointOfForceApplication
    rocslope2.projectSettings

@@ -303,6 +303,11 @@
 <li class="toctree-l2"><a class="reference internal" href="rocslope2.loading.PressureLoadingEnum.html">rocslope2.loading.PressureLoadingEnum module</a></li>
 </ul>
 </details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="rocslope2.persistenceAnalysis.html">rocslope2.persistenceAnalysis package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="rocslope2.persistenceAnalysis.PersistenceAnalysis.html">rocslope2.persistenceAnalysis.PersistenceAnalysis module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rocslope2.persistenceAnalysis.PersistenceAnalysisEnum.html">rocslope2.persistenceAnalysis.PersistenceAnalysisEnum module</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="rocslope2.pointLoad.html">rocslope2.pointLoad package</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="rocslope2.pointLoad.PointLoad.html">rocslope2.pointLoad.PointLoad module</a></li>
 <li class="toctree-l2"><a class="reference internal" href="rocslope2.pointLoad.PointLoadEnum.html">rocslope2.pointLoad.PointLoadEnum module</a></li>
@@ -488,6 +493,18 @@
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="rocslope2.Model.Model.exportSelectedBlock">
+<span class="sig-name descname"><span class="pre">exportSelectedBlock</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">analysisType</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="rocslope2.analysisResults.AnalysisResultsEnum.html#rocslope2.analysisResults.AnalysisResultsEnum.AnalysisResultsType" title="rocslope2.analysisResults.AnalysisResultsEnum.AnalysisResultsType"><span class="pre">AnalysisResultsType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">blockId</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">savePath</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="rocslope2.PropertyEnums.html#rocslope2.PropertyEnums.ExportBlockMode" title="rocslope2.PropertyEnums.ExportBlockMode"><span class="pre">ExportBlockMode</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#rocslope2.Model.Model.exportSelectedBlock" title="Link to this definition">#</a></dt>
+<dd><p>Saves one block to a new .rocslope2 file, the same as Export Selected Block in the application.
+blockId is the block’s ID column value from getAnalysisResults(). Results must be computed and up to date.</p>
+<p>In a deterministic project only ExportBlockMode.DETERMINISTIC is allowed. In a probabilistic project, a block
+whose joint property has Random variables set to Strength can only use ExportBlockMode.UNDERLYING_MEAN_BLOCK.
+Exporting is unavailable when persistence analysis is on. savePath can’t be the open project’s file.</p>
+<p>Examples:
+<a class="reference internal" href="../examples/model/model.html#model-example"><span class="std std-ref">Code Snippet: Model Manipulation</span></a></p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="rocslope2.Model.Model.getProjectSettings">
 <span class="sig-name descname"><span class="pre">getProjectSettings</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="rocslope2.projectSettings.ProjectSettings.html#rocslope2.projectSettings.ProjectSettings.ProjectSettings" title="rocslope2.projectSettings.ProjectSettings.ProjectSettings"><span class="pre">ProjectSettings</span></a></span></span><a class="headerlink" href="#rocslope2.Model.Model.getProjectSettings" title="Link to this definition">#</a></dt>
 <dd><p>Examples:
@@ -624,6 +641,13 @@
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="rocslope2.Model.Model.getPersistenceAnalysis">
+<span class="sig-name descname"><span class="pre">getPersistenceAnalysis</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="rocslope2.persistenceAnalysis.PersistenceAnalysis.html#rocslope2.persistenceAnalysis.PersistenceAnalysis.PersistenceAnalysis" title="rocslope2.persistenceAnalysis.PersistenceAnalysis.PersistenceAnalysis"><span class="pre">PersistenceAnalysis</span></a></span></span><a class="headerlink" href="#rocslope2.Model.Model.getPersistenceAnalysis" title="Link to this definition">#</a></dt>
+<dd><p>Examples:
+<a class="reference internal" href="../examples/persistence_analysis/persistence_analysis.html#persistence-analysis-example"><span class="std std-ref">Code Snippet: Persistence Analysis</span></a></p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="rocslope2.Model.Model.getAllPointLoads">
 <span class="sig-name descname"><span class="pre">getAllPointLoads</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="rocslope2.pointLoad.PointLoad.html#rocslope2.pointLoad.PointLoad.PointLoad" title="rocslope2.pointLoad.PointLoad.PointLoad"><span class="pre">PointLoad</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#rocslope2.Model.Model.getAllPointLoads" title="Link to this definition">#</a></dt>
 <dd><p>Examples:
@@ -659,11 +683,26 @@
 
 <dl class="py method">
 <dt class="sig sig-object py" id="rocslope2.Model.Model.getAnalysisResults">
-<span class="sig-name descname"><span class="pre">getAnalysisResults</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">analysis_types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="rocslope2.analysisResults.AnalysisResultsEnum.html#rocslope2.analysisResults.AnalysisResultsEnum.AnalysisResultsType" title="rocslope2.analysisResults.AnalysisResultsEnum.AnalysisResultsType"><span class="pre">AnalysisResultsType</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="rocslope2.analysisResults.AnalysisResults.html#rocslope2.analysisResults.AnalysisResults.AnalysisResults" title="rocslope2.analysisResults.AnalysisResults.AnalysisResults"><span class="pre">AnalysisResults</span></a></span></span><a class="headerlink" href="#rocslope2.Model.Model.getAnalysisResults" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">getAnalysisResults</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">analysis_types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="rocslope2.analysisResults.AnalysisResultsEnum.html#rocslope2.analysisResults.AnalysisResultsEnum.AnalysisResultsType" title="rocslope2.analysisResults.AnalysisResultsEnum.AnalysisResultsType"><span class="pre">AnalysisResultsType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">columns</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="rocslope2.analysisResults.AnalysisResultsEnum.html#rocslope2.analysisResults.AnalysisResultsEnum.ResultColumn" title="rocslope2.analysisResults.AnalysisResultsEnum.ResultColumn"><span class="pre">ResultColumn</span></a><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="rocslope2.analysisResults.AnalysisResults.html#rocslope2.analysisResults.AnalysisResults.AnalysisResults" title="rocslope2.analysisResults.AnalysisResults.AnalysisResults"><span class="pre">AnalysisResults</span></a></span></span><a class="headerlink" href="#rocslope2.Model.Model.getAnalysisResults" title="Link to this definition">#</a></dt>
 <dd><p>Returns an AnalysisResults dict keyed by AnalysisResultsType.</p>
 <p>If analysis_types are passed, only those result tables are fetched.
 If none are passed, all enabled analysis types are returned.
-Each table is a ResultsTable (pandas DataFrame) with Excel-equivalent columns.</p>
+Each table is a ResultsTable (pandas DataFrame) with Excel-equivalent columns,
+without the columns the results grid hides (e.g. basal columns without a basal joint).</p>
+<p>If columns are passed, only those columns (plus ID) are fetched, which keeps large
+tables small. A column an analysis type does not have is left out of that table.</p>
+<p>Examples:
+<a class="reference internal" href="../examples/analysis_results/analysis_results.html#analysis-results-example"><span class="std std-ref">Code Snippet: Analysis Results</span></a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="rocslope2.Model.Model.getResultsStatistics">
+<span class="sig-name descname"><span class="pre">getResultsStatistics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">analysis_types</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="rocslope2.analysisResults.AnalysisResultsEnum.html#rocslope2.analysisResults.AnalysisResultsEnum.AnalysisResultsType" title="rocslope2.analysisResults.AnalysisResultsEnum.AnalysisResultsType"><span class="pre">AnalysisResultsType</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">column</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="rocslope2.analysisResults.AnalysisResultsEnum.html#rocslope2.analysisResults.AnalysisResultsEnum.ResultColumn" title="rocslope2.analysisResults.AnalysisResultsEnum.ResultColumn"><span class="pre">ResultColumn</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="rocslope2.analysisResults.AnalysisResultsEnum.html#rocslope2.analysisResults.AnalysisResultsEnum.AnalysisResultsType" title="rocslope2.analysisResults.AnalysisResultsEnum.AnalysisResultsType"><span class="pre">AnalysisResultsType</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="rocslope2.analysisResults.AnalysisResults.html#rocslope2.analysisResults.AnalysisResults.ResultsStatistics" title="rocslope2.analysisResults.AnalysisResults.ResultsStatistics"><span class="pre">ResultsStatistics</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#rocslope2.Model.Model.getResultsStatistics" title="Link to this definition">#</a></dt>
+<dd><p>Returns the block count, min, max and mean of one numeric result column, and the IDs of
+the blocks they come from, keyed by AnalysisResultsType. RocSlope2 computes them, so the
+table is never sent. Statistics are per analysis type.</p>
+<p>If analysis_types are passed, only those types are included; types without the column are
+left out. Raises an error for text columns and ID.</p>
 <p>Examples:
 <a class="reference internal" href="../examples/analysis_results/analysis_results.html#analysis-results-example"><span class="std std-ref">Code Snippet: Analysis Results</span></a></p>
 </dd></dl>
@@ -729,6 +768,7 @@ Each table is a ResultsTable (pandas DataFrame) with Excel-equivalent columns.</
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocslope2.Model.Model.close"><code class="docutils literal notranslate"><span class="pre">Model.close()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocslope2.Model.Model.getSlopeGeometry"><code class="docutils literal notranslate"><span class="pre">Model.getSlopeGeometry()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocslope2.Model.Model.exportImage"><code class="docutils literal notranslate"><span class="pre">Model.exportImage()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocslope2.Model.Model.exportSelectedBlock"><code class="docutils literal notranslate"><span class="pre">Model.exportSelectedBlock()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocslope2.Model.Model.getProjectSettings"><code class="docutils literal notranslate"><span class="pre">Model.getProjectSettings()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocslope2.Model.Model.getSlopeProperties"><code class="docutils literal notranslate"><span class="pre">Model.getSlopeProperties()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocslope2.Model.Model.compute"><code class="docutils literal notranslate"><span class="pre">Model.compute()</span></code></a></li>
@@ -751,6 +791,7 @@ Each table is a ResultsTable (pandas DataFrame) with Excel-equivalent columns.</
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocslope2.Model.Model.deleteUserDefinedSupport"><code class="docutils literal notranslate"><span class="pre">Model.deleteUserDefinedSupport()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocslope2.Model.Model.getPointOfForceApplication"><code class="docutils literal notranslate"><span class="pre">Model.getPointOfForceApplication()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocslope2.Model.Model.getSeismicLoading"><code class="docutils literal notranslate"><span class="pre">Model.getSeismicLoading()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocslope2.Model.Model.getPersistenceAnalysis"><code class="docutils literal notranslate"><span class="pre">Model.getPersistenceAnalysis()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocslope2.Model.Model.getAllPointLoads"><code class="docutils literal notranslate"><span class="pre">Model.getAllPointLoads()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocslope2.Model.Model.addPointLoad"><code class="docutils literal notranslate"><span class="pre">Model.addPointLoad()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocslope2.Model.Model.deletePointLoad"><code class="docutils literal notranslate"><span class="pre">Model.deletePointLoad()</span></code></a></li>
@@ -758,6 +799,7 @@ Each table is a ResultsTable (pandas DataFrame) with Excel-equivalent columns.</
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocslope2.Model.Model.addSpotBolt"><code class="docutils literal notranslate"><span class="pre">Model.addSpotBolt()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocslope2.Model.Model.deleteSpotBolt"><code class="docutils literal notranslate"><span class="pre">Model.deleteSpotBolt()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocslope2.Model.Model.getAnalysisResults"><code class="docutils literal notranslate"><span class="pre">Model.getAnalysisResults()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rocslope2.Model.Model.getResultsStatistics"><code class="docutils literal notranslate"><span class="pre">Model.getResultsStatistics()</span></code></a></li>
 </ul>
 </li>
 </ul>

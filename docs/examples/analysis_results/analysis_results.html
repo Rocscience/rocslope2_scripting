@@ -49,7 +49,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Statistical Distribution Script Example" href="../stats_distribution/stats_distribution.html" />
-    <link rel="prev" title="Import From Dips Script Example" href="../import_from_dips/import_from_dips.html" />
+    <link rel="prev" title="Persistence Analysis Script Example" href="../persistence_analysis/persistence_analysis.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -290,6 +290,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../scale_block/scale_block.html">Scale Block Script Example</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../import_from_dips/import_from_dips.html">Import From Dips Script Example</a></li>
 </ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../persistence_analysis/persistence_analysis.html">Persistence Analysis Script Example</a></li>
+</ul>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Analysis Results Script Example</a></li>
 </ul>
@@ -357,7 +360,7 @@
                   
   <section id="analysis-results-script-example">
 <h1>Analysis Results Script Example<a class="headerlink" href="#analysis-results-script-example" title="Link to this heading">#</a></h1>
-<p>This example computes the model and reads wedge analysis results through <code class="docutils literal notranslate"><span class="pre">getAnalysisResults</span></code>.</p>
+<p>This example computes the model, reads wedge analysis results through <code class="docutils literal notranslate"><span class="pre">getAnalysisResults</span></code>, and gets summary numbers through <code class="docutils literal notranslate"><span class="pre">getResultsStatistics</span></code>.</p>
 <p>Download the <a class="reference external" href="https://github.com/Rocscience/rocslope2_scripting/blob/main/examples/blankProject.rocslope2">blankProject.rocslope2</a> for this example.</p>
 <div class="literal-block-wrapper docutils container" id="id1">
 <span id="analysis-results-example"></span><div class="code-block-caption"><span class="caption-text">Code Snippet: Analysis Results</span><a class="headerlink" href="#id1" title="Link to this code">#</a></div>
@@ -406,6 +409,17 @@
 <span class="n">wedge_only</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">getAnalysisResults</span><span class="p">(</span><span class="n">AnalysisResultsType</span><span class="o">.</span><span class="n">WEDGE</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Wedge-only types: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">wedge_only</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
+<span class="c1"># Fetch only some columns (ID is always included)</span>
+<span class="n">fs_table</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">getAnalysisResults</span><span class="p">(</span><span class="n">AnalysisResultsType</span><span class="o">.</span><span class="n">WEDGE</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="n">ResultColumn</span><span class="o">.</span><span class="n">FACTOR_OF_SAFETY</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Columns: </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="n">fs_table</span><span class="o">.</span><span class="n">getWedgeResults</span><span class="p">()</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># Min/max/mean per analysis type, without fetching the table</span>
+<span class="n">statistics</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">getResultsStatistics</span><span class="p">(</span><span class="n">column</span><span class="o">=</span><span class="n">ResultColumn</span><span class="o">.</span><span class="n">FACTOR_OF_SAFETY</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">analysis_type</span><span class="p">,</span> <span class="n">fs</span> <span class="ow">in</span> <span class="n">statistics</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">analysis_type</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">fs</span><span class="o">.</span><span class="n">block_count</span><span class="si">}</span><span class="s2"> blocks&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  lowest FS </span><span class="si">{</span><span class="n">fs</span><span class="o">.</span><span class="n">min</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> (ID </span><span class="si">{</span><span class="n">fs</span><span class="o">.</span><span class="n">min_id</span><span class="si">}</span><span class="s2">), highest FS </span><span class="si">{</span><span class="n">fs</span><span class="o">.</span><span class="n">max</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> (ID </span><span class="si">{</span><span class="n">fs</span><span class="o">.</span><span class="n">max_id</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  mean FS </span><span class="si">{</span><span class="n">fs</span><span class="o">.</span><span class="n">mean</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">, closest block ID </span><span class="si">{</span><span class="n">fs</span><span class="o">.</span><span class="n">mean_id</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
 <span class="n">model</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">saveProject</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">modeler</span><span class="o">.</span><span class="n">closeProgram</span><span class="p">()</span>
 </pre></div>
@@ -422,6 +436,21 @@ FS by ID 1.0: 0.99
     ID  Factor of Safety
 0  1.0          0.988588
 Wedge-only types: [&lt;AnalysisResultsType.WEDGE: &#39;WEDGE&#39;&gt;]
+Columns: [&#39;ID&#39;, &#39;Factor of Safety&#39;]
+WEDGE: 1 blocks
+  lowest FS 0.99 (ID 1), highest FS 0.99 (ID 1)
+  mean FS 0.99, closest block ID 1
+PLANAR: 1 blocks
+  lowest FS 1.21 (ID 1), highest FS 1.21 (ID 1)
+  mean FS 1.21, closest block ID 1
+TOPPLING: 1 blocks
+  lowest FS 0.85 (ID 1), highest FS 0.85 (ID 1)
+  mean FS 0.85, closest block ID 1
+Wedge CSV starts with: Wedge Analysis
+Excel file written: True
+WEDGE: probability of failure 16.67%
+PLANAR: probability of failure 0.00%
+TOPPLING: probability of failure 25.00%
 </pre></div>
 </div>
 </section>
@@ -438,12 +467,12 @@ Wedge-only types: [&lt;AnalysisResultsType.WEDGE: &#39;WEDGE&#39;&gt;]
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../import_from_dips/import_from_dips.html"
+       href="../persistence_analysis/persistence_analysis.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Import From Dips Script Example</p>
+        <p class="prev-next-title">Persistence Analysis Script Example</p>
       </div>
     </a>
     <a class="right-next"

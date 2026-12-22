@@ -3,7 +3,7 @@
 RocSlope2 Scripting Reference Manual
 ========================================================
 
-**Version: 0.1.0**
+**Version: 1.15.0**
 
 Prerequisites
 --------------------
@@ -33,7 +33,7 @@ If you are not using the latest release of RocSlope2, you need to specify a libr
 
 .. code-block::
 
-	pip install "RocSlope2Scripting==0.1.0"
+	pip install "RocSlope2Scripting==1.15.0"
 
 Table of Contents
 -------------------------
