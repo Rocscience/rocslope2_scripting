@@ -1,0 +1,12 @@
+rocslope2.persistenceAnalysis package
+=====================================
+
+
+.. toctree::
+   :maxdepth: 2
+
+   rocslope2.persistenceAnalysis.PersistenceAnalysis
+   rocslope2.persistenceAnalysis.PersistenceAnalysisEnum
+
+
+.. automodule:: rocslope2.persistenceAnalysis

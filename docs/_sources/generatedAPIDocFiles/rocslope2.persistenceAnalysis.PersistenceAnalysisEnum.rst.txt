@@ -1,0 +1,7 @@
+rocslope2.persistenceAnalysis.PersistenceAnalysisEnum module
+============================================================
+
+.. automodule:: rocslope2.persistenceAnalysis.PersistenceAnalysisEnum
+   :members:
+   :undoc-members:
+   :show-inheritance:

@@ -1,7 +1,7 @@
 Analysis Results Script Example
 ===============================
 
-This example computes the model and reads wedge analysis results through ``getAnalysisResults``.
+This example computes the model, reads wedge analysis results through ``getAnalysisResults``, and gets summary numbers through ``getResultsStatistics``.
 
 Download the `blankProject.rocslope2 <https://github.com/Rocscience/rocslope2_scripting/blob/main/examples/blankProject.rocslope2>`_ for this example.
 

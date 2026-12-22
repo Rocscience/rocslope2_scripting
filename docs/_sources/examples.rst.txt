@@ -55,6 +55,13 @@ Scale Blocks and Import
    examples/scale_block/scale_block
    examples/import_from_dips/import_from_dips
 
+Persistence Analysis
+--------------------
+.. toctree::
+   :maxdepth: 1
+
+   examples/persistence_analysis/persistence_analysis
+
 Analysis Results
 -----------------
 .. toctree::

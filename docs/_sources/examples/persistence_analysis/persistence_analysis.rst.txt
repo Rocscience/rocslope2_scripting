@@ -1,0 +1,16 @@
+Persistence Analysis Script Example
+===================================
+
+This example switches the project to probabilistic analysis, turns on persistence analysis, and sets the joint 1 maximum persistence distribution.
+
+Download the `blankProject.rocslope2 <https://github.com/Rocscience/rocslope2_scripting/blob/main/examples/blankProject.rocslope2>`_ for this example.
+
+.. _Persistence Analysis Example:
+.. literalinclude:: ../../example_code/persistence_analysis_example.py
+   :language: python
+   :caption: Code Snippet: Persistence Analysis
+
+Output
+------------------
+.. literalinclude:: ../../example_code/persistence_analysis_example_result.txt
+   :language: text
